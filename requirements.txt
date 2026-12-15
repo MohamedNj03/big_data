@@ -1,0 +1,6 @@
+# Exécution locale sans Docker (Linux / macOS, Java 11 ou 17).
+# L'image Docker fixe ses propres versions (voir Dockerfile).
+pyspark==3.5.3
+numpy>=1.21,<2
+pandas>=1.5,<2.3
+matplotlib>=3.5
