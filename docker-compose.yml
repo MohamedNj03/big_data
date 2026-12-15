@@ -1,0 +1,6 @@
+services:
+  spark:
+    build: .            # image construite localement à partir du Dockerfile (Spark 3.5.3 officiel)
+    volumes:
+      - ./:/projet
+    working_dir: /projet
