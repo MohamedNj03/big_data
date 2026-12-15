@@ -1,0 +1,1307 @@
+\documentclass[12pt,a4paper,openany]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[a4paper,top=2.5cm,bottom=2.6cm,left=2.5cm,right=2.5cm,headheight=15pt,footskip=1.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\usepackage[french]{minitoc}
+\usepackage[hidelinks,plainpages=false,pdfpagelabels]{hyperref}
+
+\newcommand{\encadrant}{Dr. Aïcha BEN JRAD}
+\newcommand{\anneecycle}{Troisième année}
+
+\graphicspath{{figures/}{./}}
+\setstretch{1.5}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{figure}{\singlespacing}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font={small,bf},labelsep=endash}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\addto\captionsfrench{%
+  \renewcommand{\contentsname}{Table des matières}%
+  \renewcommand{\listfigurename}{Liste des figures}%
+  \renewcommand{\listtablename}{Liste des tableaux}%
+  \renewcommand{\bibname}{Références}}
+
+% ---------------------------------------------------------------- titres de chapitre (bloc noir + filet)
+\newcommand{\blocchapitre}[2]{%
+  \begin{tikzpicture}
+    \fill[black] (0,0) rectangle (1.05cm,-2.35cm);
+    \node[anchor=north, text=white, inner sep=0pt, font=\fontsize{28}{28}\selectfont\bfseries] at (0.525cm,-0.25cm) {#1};
+    \draw[line width=0.6pt] (1.55cm,-1.0cm) -- (\textwidth,-1.0cm);
+    \node[anchor=north west, inner sep=0pt, text width=\textwidth-1.55cm, align=left,
+          font=\fontsize{24}{29}\selectfont\bfseries] at (1.55cm,-1.35cm) {#2};
+  \end{tikzpicture}}
+\newcommand{\chapitrenum}[1]{{\large Chapitre}\par\vspace{3pt}\noindent\blocchapitre{\thechapter}{#1}}
+\newcommand{\chapitresans}[1]{\noindent\blocchapitre{}{\MakeUppercase{#1}}}
+\titleformat{\chapter}[block]{\normalfont\singlespacing}{}{0pt}{\chapitrenum}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\singlespacing}{}{0pt}{\chapitresans}
+\titlespacing*{\chapter}{0pt}{0pt}{34pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+% ---------------------------------------------------------------- mini-sommaire en tête de chapitre
+\setcounter{minitocdepth}{1}
+\mtcsetrules{minitoc}{on}
+\renewcommand{\mtctitle}{Sommaire}
+
+% ---------------------------------------------------------------- en-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\sectionmark}[1]{}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[L]{\small TEK-UP UNIVERSITY}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[L]{\small TEK-UP UNIVERSITY}\fancyfoot[R]{\small Page \thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+
+\newcommand{\doublefilet}[1]{\par{\centering\rule{#1}{1.4pt}\par\nointerlineskip\vspace{1.8pt}\rule{#1}{0.5pt}\par}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\bilan}[2]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\singlespacing\textbf{#1}\par\smallskip #2}}\par\medskip}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=27mm, align=center, font=\small\sffamily},
+  dark/.style={box, fill=black, text=white},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\newgeometry{top=1.4cm,bottom=1.8cm,left=2cm,right=2cm}
+\singlespacing
+\centering
+{\footnotesize
+\begin{minipage}[t]{0.38\textwidth}\centering
+République Tunisienne\\
+Ministère de l'Enseignement Supérieur\\
+et de la Recherche Scientifique\\[1pt]
+\rule{2.6cm}{0.4pt}\\[1pt]
+TEK-UP University\\[1pt]
+\rule{2.6cm}{0.4pt}\\[1pt]
+École d'Ingénieurs\\
+TEK-UP University
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\textwidth}\centering
+\vspace{0.3cm}
+\includegraphics[width=\linewidth]{logo_tekup.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\textbf{Cycle Ingénieur :}\\ \anneecycle\\[5pt]
+\textbf{Spécialité :}\\ Data Science\\ \& Intelligence Artificielle\\[5pt]
+\textbf{Année Universitaire :}\\ 2026--2027
+\end{minipage}\par}
+\vspace{8pt}
+\doublefilet{\linewidth}\par
+\vspace{0.8cm}
+{\fontsize{34}{40}\selectfont RAPPORT DE PROJET\\[4pt] BIG DATA\par}
+\vspace{0.8cm}
+{\large\bfseries\itshape présenté à\par}
+\vspace{0.3cm}
+{\Large\bfseries TEK-UP University\\[2pt] École d'Ingénieurs\par}
+\vspace{0.7cm}
+{\large\bfseries\itshape en vue de la validation du module\par}
+\vspace{0.3cm}
+{\Large\bfseries Big Data 2 : Spark ML \& Spark Structured Streaming\par}
+\vspace{0.7cm}
+{\large\bfseries\itshape par\par}
+\vspace{0.3cm}
+{\LARGE\bfseries Mohamed Hazem Neji\\[4pt] Eya Othmani\\[4pt] Khaoula Blidi\par}
+\vspace{0.7cm}
+\doublefilet{0.62\linewidth}\par
+\vspace{0.4cm}
+{\Large\bfseries Prédiction du trafic urbain et détection\\[3pt] de la congestion en temps réel\par}
+\vspace{0.4cm}
+\doublefilet{0.62\linewidth}\par
+\vspace{0.6cm}
+{\large\bfseries\itshape Encadré par :\par}
+\vspace{0.2cm}
+{\Large\bfseries \encadrant\par}
+\vfill
+\restoregeometry
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+\dominitoc
+\pagenumbering{roman}
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}\adjustmtc
+\markboth{RÉSUMÉ}{}
+
+Ce projet conçoit, avec PySpark, une chaîne complète d'analyse du trafic routier : de l'exploration
+des données brutes jusqu'à la surveillance en temps réel. Les données proviennent du jeu public
+\emph{Metro Interstate Traffic Volume} (48\,204 observations horaires de l'autoroute I-94, 2012--2018).
+Après un nettoyage justifié (doublons, valeurs aberrantes, jours fériés, trous dans la série) et la
+construction de variables calendaires, météorologiques et retardées, quatre algorithmes de régression de
+Spark ML sont comparés sous validation croisée temporelle.
+
+La \textbf{forêt aléatoire optimisée} prévoit le volume de l'heure suivante avec un
+\textbf{R\textsuperscript{2} de 0,986} (RMSE = 233,9~véh/h). Quatre niveaux de congestion sont définis
+de façon non supervisée par K-Means, puis prédits par classification avec une exactitude de
+\textbf{93,6~\%} (AUC de l'alerte congestion : 0,994) ; une détection d'anomalies fondée sur les résidus
+signale les situations inhabituelles (tempêtes de neige, incidents). Une application
+\textbf{Spark Structured Streaming} applique ces modèles à un flux simulé en gérant doublons, données
+tardives (watermark), fenêtres temporelles et tolérance aux pannes ; 95,2~\% des prévisions en continu
+sont identiques à celles du traitement par lots. Enfin, le projet est \textbf{déployé sur Databricks}
+(calcul serverless) sans réécriture du code : les résultats obtenus dans le cloud sont équivalents à
+ceux de l'exécution locale.
+
+\medskip
+\noindent\textbf{Mots-clés :} Big Data, PySpark, Spark ML, Structured Streaming, prédiction du trafic,
+congestion, K-Means, forêt aléatoire, watermark, Databricks.
+
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}\adjustmtc
+\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}\adjustmtc
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------------------------
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}\adjustmtc
+\markboth{INTRODUCTION GÉNÉRALE}{}
+
+\section*{Contexte}
+\addcontentsline{toc}{section}{Contexte}
+La gestion du trafic est un enjeu majeur pour les villes : l'augmentation du nombre de véhicules et la
+densité des déplacements quotidiens provoquent des embouteillages qui entraînent des retards, une
+surconsommation de carburant et une dégradation de la qualité de l'air. Les capteurs installés sur les
+axes routiers produisent en continu des mesures de volume de circulation ; exploitées correctement, ces
+données permettent de comprendre l'évolution du trafic et d'anticiper les situations difficiles.
+
+\section*{Problématique}
+\addcontentsline{toc}{section}{Problématique}
+Comment exploiter les données de trafic afin de prévoir l'évolution du volume de circulation et de
+détecter les situations de congestion, tout en tenant compte de l'arrivée continue de nouvelles
+observations ? La solution doit traiter à la fois des données historiques (apprentissage des modèles)
+et des données arrivant en temps réel (surveillance).
+
+\section*{Objectifs et démarche}
+\addcontentsline{toc}{section}{Objectifs et démarche}
+Nous avons développé avec PySpark une application complète qui répond à chacun des travaux demandés :
+\begin{itemize}
+  \item prise en main et analyse exploratoire du jeu de données (qualité, structure temporelle, facteurs
+  d'influence) ;
+  \item préparation des données justifiée (doublons, valeurs aberrantes, jours fériés, variables
+  calendaires et retardées) ;
+  \item prédiction du volume de trafic par régression avec Spark ML (4 algorithmes, 2 jeux de variables,
+  validation croisée temporelle) ;
+  \item identification des niveaux de congestion : définition non supervisée des niveaux par K-Means,
+  prédiction par classification, détection des situations anormales par analyse des résidus ;
+  \item traitement en continu avec Spark Structured Streaming (partie optionnelle réalisée) : flux
+  simulé, nettoyage et dédoublonnage avec watermark, application des modèles, fenêtres temporelles et
+  alertes ;
+  \item déploiement de l'ensemble sur la plateforme \textbf{Databricks} (calcul serverless), avec le même
+  code que l'exécution locale ;
+  \item évaluation de toutes les approches, interprétation des résultats, limites et perspectives.
+\end{itemize}
+Le code source est organisé en scripts numérotés (00 à 07) exécutables de bout en bout ; chaque figure
+et chaque chiffre de ce rapport est produit par ces scripts (dossiers \code{outputs/figures} et
+\code{outputs/metriques}).
+
+% ---------------------------------------------------------------------------
+\chapter{Présentation du jeu de données}
+
+Le jeu \emph{Metro Interstate Traffic Volume} \cite{uci} (UCI Machine Learning Repository, identifiant
+492) contient 48\,204 observations horaires relevées entre le 02/10/2012 et le 30/09/2018 par une station
+de comptage de l'autoroute I-94 (sens ouest), entre Minneapolis et Saint Paul (Minnesota, États-Unis).
+Chaque observation associe le volume horaire de véhicules à des informations météorologiques et
+calendaires.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{llY}
+\toprule
+Variable & Type & Description \\
+\midrule
+\code{holiday} & texte & Nom du jour férié national ou régional, « None » sinon \\
+\code{temp} & réel & Température moyenne en kelvins \\
+\code{rain\_1h} & réel & Pluie tombée dans l'heure (mm) \\
+\code{snow\_1h} & réel & Neige tombée dans l'heure (mm) \\
+\code{clouds\_all} & entier & Couverture nuageuse (\%) \\
+\code{weather\_main} & texte & Catégorie météo (Clear, Clouds, Rain, Snow, Mist\ldots) \\
+\code{weather\_description} & texte & Description détaillée de la météo \\
+\code{date\_time} & horodatage & Date et heure locales de l'observation \\
+\code{traffic\_volume} & entier & Volume horaire de véhicules (variable cible) \\
+\bottomrule
+\end{tabularx}
+\caption{Variables du jeu de données.}
+\end{table}
+
+Le volume horaire moyen est de 3\,291 véhicules/heure (écart-type 1\,985), avec une médiane de 3\,422 et
+un maximum de 7\,280~véh/h. Le volume constitue la variable centrale du projet : il est la cible de la
+régression et sert à définir les niveaux de congestion.
+
+% ---------------------------------------------------------------------------
+\chapter{Environnement technique et architecture}
+\minitoc
+
+\section{Outils utilisés}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm}YY}
+\toprule
+Outil & Rôle dans le projet & Justification \\
+\midrule
+PySpark 3.5.3 (Spark SQL / DataFrame) & Lecture, nettoyage, agrégations, jointures & Outil imposé ;
+calcul distribué \cite{spark}, même API en batch et en streaming \\
+Spark ML & Pipelines, StringIndexer, OneHotEncoder, VectorAssembler, StandardScaler, Bucketizer,
+régression, classification, K-Means, CrossValidator, évaluateurs & Outil imposé ; modèles
+sauvegardables et réutilisables tels quels dans le flux \\
+Spark Structured Streaming & Traitement en continu des observations & Outil imposé ; modèle de table
+illimitée \cite{structured}, watermark, fenêtres, checkpoints \\
+Docker (image officielle \code{spark:3.5.3}) & Environnement d'exécution local & Spark sous Windows
+exige \code{winutils.exe}/\code{hadoop.dll} pour écrire des fichiers ; Docker fournit un environnement
+Linux reproductible sur toute machine \\
+Databricks (Free Edition, serverless) & Exécution dans le cloud & Plateforme Spark managée : le même code
+s'exécute sans cluster à administrer (chapitre~\ref{chap:databricks}) \\
+pandas / matplotlib & Graphiques & Utilisés uniquement sur des résultats \emph{déjà agrégés} par Spark
+(quelques dizaines de lignes) \\
+\bottomrule
+\end{tabularx}
+\caption{Outils et justification des choix.}
+\end{table}
+
+\section{Architecture de la solution}
+La solution comporte deux volets (figure~\ref{fig:archi}). Le volet \textbf{batch} exploite l'historique
+2012--2017 pour explorer les données, préparer les variables, entraîner et sélectionner les modèles, puis
+les sauvegarder sous forme de \code{PipelineModel}. Le volet \textbf{streaming} rejoue 60 jours de
+l'année de test (octobre--novembre 2017, durée paramétrable) comme un flux temps réel : chaque nouvelle
+observation est nettoyée, enrichie, puis évaluée par les modèles sauvegardés afin de produire des
+prévisions, des niveaux de congestion et des alertes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{00_architecture.png}
+\caption{Architecture globale de la solution (batch et streaming).}
+\label{fig:archi}
+\end{figure}
+
+Un point de conception important est la \textbf{mutualisation du code} : le module \code{features.py}
+contient le nettoyage et la construction des variables sous forme d'opérations ligne à ligne et de
+jointures avec des tables statiques. Ce code fonctionne à l'identique sur un DataFrame statique et sur
+un DataFrame de streaming, ce qui garantit que les modèles reçoivent en production exactement les mêmes
+variables qu'à l'apprentissage.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{lYY}
+\toprule
+Script & Rôle & Principales sorties \\
+\midrule
+\code{00\_schema\_architecture.py} & Schéma d'architecture & figure \code{00\_architecture.png} \\
+\code{01\_exploration.py} & Analyse exploratoire (EDA) & figures \code{01\_*}, \code{01\_exploration.json} \\
+\code{02\_preparation.py} & Nettoyage, dédoublonnage, variables, découpage & \code{trafic\_prepare.parquet}, tables de référence \\
+\code{03\_regression.py} & Prédiction du volume & modèle \code{regression\_\allowbreak volume}, figures \code{03\_*} \\
+\code{04\_congestion.py} & Niveaux (K-Means), classification, détection & modèle \code{classification\_\allowbreak congestion}, seuils \\
+\code{05\_simulateur\_flux.py} & Producteur du flux temps réel & fichiers JSON dans \code{streaming/entree} \\
+\code{06\_streaming.py} & Application Structured Streaming & puits Parquet, alertes \\
+\code{07\_evaluation\_streaming.py} & Évaluation du flux & \code{07\_evaluation\_\allowbreak streaming.json}, figures \code{07\_*} \\
+\bottomrule
+\end{tabularx}
+\caption{Organisation du code source.}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\chapter{Analyse exploratoire des données}
+\minitoc
+
+Toute l'analyse exploratoire est réalisée avec Spark (comptages, \code{summary()}, agrégations
+\code{groupBy}, fenêtres analytiques, \code{approxQuantile}, \code{Correlation} de Spark ML). Seuls les
+résultats agrégés sont convertis en pandas pour tracer les graphiques, ce qui reste valable si le volume
+de données augmente.
+
+\section{Qualité des données}
+Le jeu ne contient aucune valeur manquante au sens strict, mais l'analyse révèle plusieurs problèmes de
+qualité qui doivent être traités.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}YY}
+\toprule
+Problème détecté & Constat & Conséquence \\
+\midrule
+Lignes en double & 7\,629 lignes : 40\,575 heures distinctes pour 48\,204 lignes & Une même heure apparaît
+avec plusieurs conditions météo (jusqu'à 6) ; le volume est identique dans tous les cas \\
+Températures impossibles & 10 mesures à 0~K ($-273$~°C) & Capteur défaillant, à corriger \\
+Pluie aberrante & 1 mesure à 9\,831~mm/h (max. plausible 55,63~mm/h) & Valeur physiquement impossible \\
+Jours fériés & Champ renseigné seulement à minuit (61 lignes) & Les 23 autres heures du jour férié sont
+marquées « None » \\
+Trous dans la série & 11\,976 heures manquantes sur 52\,551 (2\,588 trous) & Le plus long : août 2014
+$\rightarrow$ juin 2015 ($\approx$ 10 mois) \\
+Volumes très faibles & 27 heures $<$ 100~véh/h entre 7~h et 19~h & Fermetures ou incidents : conservés
+(événements réels) \\
+\bottomrule
+\end{tabularx}
+\caption{Problèmes de qualité identifiés.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{01_evolution_mensuelle.png}
+\caption{Volume moyen mensuel et nombre d'heures observées (interruption de 2014--2015).}
+\end{figure}
+
+Les trous dans la série ont une conséquence méthodologique importante : les variables « volume de
+l'heure précédente » ne peuvent pas être calculées par un simple décalage de lignes, car après un trou la
+« ligne précédente » ne correspond pas à l'heure précédente. Nous les calculons donc par jointure sur
+l'horodatage décalé (chapitre~\ref{chap:prep}).
+
+\section{Distribution et structure temporelle du volume}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{01_distribution_volume.png}
+\caption{Distribution du volume horaire : distribution bimodale (nuit / jour).}
+\end{figure}
+
+La distribution est bimodale : un mode autour de 300--1\,000~véh/h correspond aux heures nocturnes, un
+second autour de 4\,500--6\,000~véh/h aux heures de journée. Les quantiles à 25~\%, 50~\% et 75~\%
+valent respectivement 1\,243, 3\,422 et 4\,948~véh/h.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{01_profil_horaire.png}
+\caption{Profil horaire moyen selon le type de jour.}
+\end{figure}
+
+Les jours ouvrés présentent un double pic caractéristique des déplacements domicile--travail : vers 7~h
+($\approx$ 6\,184~véh/h) et vers 16~h ($\approx$ 6\,325~véh/h). Le week-end, le trafic monte
+progressivement et forme un plateau l'après-midi, sans pic matinal. Les jours fériés ont un profil très
+proche du week-end : leur volume moyen (2\,559~véh/h) est inférieur de 29~\% à celui des jours ouvrés
+(3\,601~véh/h). Cette observation justifie la propagation de l'information « férié » à toute la journée.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{01_heatmap_jour_heure.png}
+\caption{Volume moyen par jour de la semaine et par heure.}
+\end{figure}
+
+\section{Influence de la météo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{01_effet_meteo.png}
+\caption{Volume moyen par condition météo (jours ouvrés, 7~h--18~h).}
+\end{figure}
+
+À heure et type de jour comparables, la météo a un effet modéré sur le volume : la plupart des
+conditions donnent des volumes très proches ($\approx$ 5\,150--5\,250~véh/h). Seule la neige a un effet
+marqué : en journée de semaine, le volume moyen passe de 5\,248 à 4\,770~véh/h ($-9$~\%). La catégorie
+« Squall » ne compte qu'une observation : sa valeur n'est pas significative. La variable \code{snow\_1h}
+est quasiment toujours nulle (31 heures non nulles sur 40\,575) : l'information « neige » est en
+pratique portée par la catégorie \code{weather\_main} (2\,297 heures « Snow »).
+
+\section{Corrélations et autocorrélation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{01_correlations.png}
+\caption{Matrice de corrélation de Pearson (\code{pyspark.ml.stat.Correlation}).}
+\end{figure}
+
+Les corrélations linéaires avec le volume sont faibles (heure : 0,36 ; température : 0,14 ; pluie et
+neige $\approx$ 0). La relation entre l'heure et le volume est en effet fortement non linéaire (double
+pic), ce qu'une corrélation de Pearson ne capture pas : il faudra des modèles non linéaires ou un
+encodage adapté de l'heure.
+
+En revanche, le volume est très fortement \textbf{autocorrélé} : la corrélation avec le volume de
+l'heure précédente vaut 0,914, avec celui de la veille à la même heure 0,864, et avec celui de la semaine
+précédente à la même heure 0,948. Le passé récent est donc l'information la plus précieuse pour prédire
+le trafic : c'est ce qui motive la création des variables retardées (\emph{lags}).
+
+\bilan{Bilan de l'exploration}{%
+\begin{itemize}[leftmargin=*]
+  \item Le trafic est dominé par des cycles journaliers et hebdomadaires très réguliers ; les jours
+  fériés se comportent comme des week-ends.
+  \item La météo a un effet secondaire, sauf la neige ($-9$~\% en journée).
+  \item Les données comportent des doublons, des valeurs aberrantes et de nombreux trous : un nettoyage
+  rigoureux et des lags calculés par horodatage sont indispensables.
+\end{itemize}}
+
+% ---------------------------------------------------------------------------
+\chapter{Préparation des données}
+\label{chap:prep}
+\minitoc
+
+\section{Nettoyage : choix réalisés et justification}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}YY}
+\toprule
+Traitement & Choix & Justification \\
+\midrule
+Doublons & Une ligne par heure : on conserve la condition météo la plus sévère (orage $>$ neige $>$ pluie
+$>$ bruine $>$ brouillard $>$ nuages $>$ ciel clair) & Le volume est identique ; la condition la plus
+sévère est celle qui a le plus d'influence potentielle sur la circulation \\
+Température à 0~K & Remplacée par la température moyenne du mois, calculée sur l'apprentissage (10
+valeurs) & Conserve la saisonnalité ; ces mesures datent de janvier--février 2014 (hiver) \\
+Pluie aberrante & Plafonnée à 55,63~mm/h & Maximum plausible observé sur la période d'apprentissage ;
+évite qu'un seul point déforme les modèles \\
+Unités & Kelvins $\rightarrow$ degrés Celsius & Lisibilité \\
+Jours fériés & Propagés à toute la journée : 1\,203 heures fériées (contre 61) & L'EDA montre un trafic
+de type week-end pendant toute la journée fériée \\
+Fuseau horaire & Session Spark en UTC & Évite les décalages dus aux changements d'heure dans les calculs
+de lags \\
+\bottomrule
+\end{tabularx}
+\caption{Choix de nettoyage.}
+\end{table}
+
+Après nettoyage, le jeu contient 40\,575 heures uniques (7\,629 lignes en double supprimées).
+
+\section{Ingénierie des caractéristiques}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}YY}
+\toprule
+Groupe & Variables & Intérêt \\
+\midrule
+Calendrier & heure, jour\_semaine, mois, est\_weekend, est\_ferie, heure\_pointe (jours ouvrés 6--8~h et
+15--18~h) & Capturer les cycles quotidiens et hebdomadaires \\
+Encodage cyclique & heure\_sin, heure\_cos, jour\_sin, jour\_cos & 23~h est proche de 0~h, samedi est
+proche de dimanche \\
+Météo & temp\_c, rain\_1h, snow\_1h, clouds\_all, weather\_main (StringIndexer + OneHotEncoder) & Effet
+des conditions météo (neige en particulier) \\
+Retards (lags) & lag\_1h, lag\_2h, lag\_24h, lag\_168h : volume 1~h, 2~h, 1 jour et 1 semaine avant &
+Exploiter la forte autocorrélation du trafic \\
+\bottomrule
+\end{tabularx}
+\caption{Variables construites.}
+\end{table}
+
+Les lags sont obtenus par \textbf{jointure} entre chaque observation et la table des volumes historiques
+sur l'horodatage décalé ($ts - k$ heures). Lorsque l'observation passée n'existe pas (trou dans la
+série), le lag est imputé par le profil moyen (jour de la semaine, heure) calculé sur la période
+d'apprentissage uniquement ; le nombre de lags imputés est conservé dans la colonne
+\code{nb\_lags\_imputes}. Répartition : 33\,913 heures sans imputation, 4\,430 avec un lag imputé,
+2\,232 avec deux lags imputés ou plus.
+
+Pour les modèles linéaires, l'heure et le jour sont en plus encodés en one-hot (une relation linéaire
+avec l'heure brute n'a pas de sens) et les variables sont standardisées (\code{StandardScaler}). Pour les
+modèles à base d'arbres, les variables numériques sont utilisées directement. Ces étapes sont intégrées
+dans des \textbf{Pipelines Spark ML}, de sorte que le modèle sauvegardé contient toute la chaîne de
+transformation.
+
+\section{Découpage temporel apprentissage / test}
+Un découpage aléatoire serait incorrect pour des données temporelles : le modèle verrait des heures
+« futures » voisines de celles du test (fuite d'information). Nous utilisons donc un découpage
+chronologique :
+\begin{itemize}
+  \item apprentissage : 31\,842 heures, du 02/10/2012 au 30/09/2017 ;
+  \item test : 8\,733 heures, du 01/10/2017 au 30/09/2018 (une année complète, jamais vue pendant
+  l'apprentissage).
+\end{itemize}
+Pour l'optimisation des hyperparamètres, la validation croisée utilise des \textbf{plis temporels} :
+chaque année calendaire forme un bloc (colonne \code{pli} = année mod 3, paramètre \code{foldCol} du
+\code{CrossValidator}). Les heures d'une même année ne sont ainsi jamais réparties entre apprentissage et
+validation, ce qui limite fortement la fuite temporelle.
+
+% ---------------------------------------------------------------------------
+\chapter{Prédiction du volume de trafic}
+\minitoc
+
+\section{Démarche expérimentale}
+La prédiction est formulée comme un problème de régression : estimer le volume horaire à partir des
+variables disponibles. Nous comparons deux scénarios d'usage :
+\begin{itemize}
+  \item \textbf{Jeu A -- calendrier + météo} : prévision « à long terme » sans mesure récente (par
+  exemple prévoir le trafic de demain à partir du calendrier et des prévisions météo) ;
+  \item \textbf{Jeu B -- calendrier + météo + lags} : prévision à court terme de l'heure suivante, en
+  exploitant les derniers volumes mesurés (cas de la surveillance en temps réel).
+\end{itemize}
+Pour chaque jeu, quatre algorithmes de Spark ML sont comparés dans un Pipeline identique : régression
+linéaire (avec régularisation L2), arbre de décision, forêt aléatoire \cite{breiman} et gradient-boosted
+trees (GBT). Trois références naïves servent de point de comparaison : un modèle n'a d'intérêt que s'il
+fait mieux qu'elles. Les métriques sont la RMSE (erreur quadratique moyenne), la MAE (erreur absolue
+moyenne) et le R\textsuperscript{2} (coefficient de détermination), calculées par
+\code{RegressionEvaluator} sur l'année de test.
+
+\section{Résultats comparatifs}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{Ylrrrr}
+\toprule
+Modèle & Jeu & RMSE & MAE & R\textsuperscript{2} & Apprentissage \\
+\midrule
+Profil moyen (jour, heure) & référence & 489,8 & 276,5 & 0,939 & -- \\
+Persistance ($t-1$~h) & référence & 816,4 & 588,6 & 0,830 & -- \\
+Persistance hebdomadaire ($t-168$~h) & référence & 656,7 & 342,2 & 0,890 & -- \\
+\midrule
+Régression linéaire & A & 635,1 & 459,9 & 0,897 & 4,0~s \\
+Arbre de décision & A & 422,6 & 248,0 & 0,954 & 3,1~s \\
+Forêt aléatoire & A & 402,3 & 235,5 & 0,959 & 31,6~s \\
+GBT & A & 397,3 & 238,3 & 0,960 & 33,1~s \\
+\midrule
+Régression linéaire & B & 351,9 & 240,5 & 0,968 & 1,1~s \\
+Arbre de décision & B & 296,3 & 188,0 & 0,978 & 1,1~s \\
+Forêt aléatoire & B & 239,4 & 152,1 & 0,985 & 32,3~s \\
+GBT & B & 252,2 & 161,1 & 0,984 & 27,7~s \\
+\midrule
+\textbf{Forêt aléatoire optimisée (CV)} & B & \textbf{233,9} & \textbf{148,4} & \textbf{0,986} & 418~s (CV) \\
+GBT optimisé (CV) & B & 253,0 & 161,6 & 0,984 & 469~s (CV) \\
+\bottomrule
+\end{tabularx}
+\caption{Résultats de la régression sur l'année de test (RMSE et MAE en véh/h).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{03_comparaison_modeles.png}
+\caption{RMSE des modèles selon le jeu de variables, comparée aux références naïves.}
+\end{figure}
+
+Plusieurs enseignements se dégagent :
+\begin{itemize}
+  \item \textbf{Les modèles non linéaires dominent} : sur le jeu A, la régression linéaire
+  (R\textsuperscript{2} = 0,897) est nettement moins bonne que les arbres (R\textsuperscript{2}
+  $\approx$ 0,960), car la relation heure $\rightarrow$ volume est non linéaire et dépend du type de jour
+  (interactions).
+  \item \textbf{Les lags apportent le gain le plus important} : pour la forêt aléatoire, la RMSE passe
+  de 402 à 239~véh/h ($-40$~\%). Connaître le trafic récent permet de s'adapter aux situations
+  particulières (météo, événements) que le calendrier seul ne prévoit pas.
+  \item \textbf{Les références naïves sont exigeantes} : la persistance obtient une RMSE de 816 et le
+  profil moyen 490. Le modèle retenu les divise respectivement par 3,5 et 2,1.
+\end{itemize}
+Les coefficients standardisés de la régression linéaire (jeu B, ordonnée à l'origine 340,7) confirment
+l'importance du passé : les plus forts sont \code{lag\_1h} (+1\,556), \code{lag\_168h} (+522),
+\code{lag\_2h} ($-478$) et \code{lag\_24h} (+173).
+
+\section{Optimisation des hyperparamètres et choix du modèle}
+Les deux meilleures familles (forêt aléatoire et GBT) sont optimisées par \code{CrossValidator} avec une
+grille \code{ParamGridBuilder} et les plis temporels décrits au chapitre~\ref{chap:prep}. Le modèle
+retenu est celui qui minimise la RMSE moyenne de validation croisée ; l'ensemble de test n'intervient pas
+dans ce choix, il sert uniquement à l'évaluation finale.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Famille & Hyperparamètres testés & RMSE moyenne CV \\
+\midrule
+Forêt aléatoire & maxDepth = 10, numTrees = 60 & 288,8 \\
+Forêt aléatoire & maxDepth = 10, numTrees = 120 & 287,3 \\
+Forêt aléatoire & maxDepth = 14, numTrees = 60 & 277,0 \\
+\textbf{Forêt aléatoire} & \textbf{maxDepth = 14, numTrees = 120} & \textbf{275,0} \\
+GBT & maxDepth = 5, maxIter = 80 & 297,6 \\
+GBT & maxDepth = 5, maxIter = 150 & 286,1 \\
+GBT & maxDepth = 7, maxIter = 80 & 293,4 \\
+GBT & maxDepth = 7, maxIter = 150 & 292,8 \\
+\bottomrule
+\end{tabular}
+\caption{Validation croisée temporelle (3 plis annuels).}
+\end{table}
+
+Le modèle retenu est la \textbf{forêt aléatoire optimisée} (maxDepth = 14, numTrees = 120), avec une
+RMSE de validation de 275,0. Sur l'année de test, il obtient RMSE = 233,9~véh/h, MAE = 148,4~véh/h et
+R\textsuperscript{2} = 0,9860 : il explique 98,6~\% de la variance du trafic, avec une erreur absolue
+moyenne d'environ 5~\% du volume moyen. La RMSE de test est inférieure à la RMSE de validation croisée,
+ce qui s'explique probablement par deux raisons : le modèle final est entraîné sur toutes les années
+d'apprentissage (chaque pli de validation n'en utilise que deux tiers), et l'année de test, très
+complète, ressemble aux années récentes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{03_predictions_deux_semaines.png}
+\caption{Volumes observés et prédits sur deux semaines de test.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{03_dispersion_observe_predit.png}
+\caption{Volume observé contre volume prédit (année de test).}
+\end{figure}
+
+\section{Analyse des erreurs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{03_importance_variables.png}
+\caption{Importance des variables du modèle retenu.}
+\end{figure}
+
+L'importance des variables confirme l'analyse exploratoire : \code{lag\_168h} (0,30), \code{lag\_1h}
+(0,28), \code{heure\_cos} (0,15), \code{heure} (0,08) et \code{lag\_24h} (0,08) concentrent l'essentiel
+du pouvoir prédictif. Les variables météo ont une importance faible, cohérente avec leur effet modéré
+observé au chapitre 3 ; elles restent utiles pour les épisodes de neige.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{03_erreur_par_heure.png}
+\caption{Erreur absolue moyenne selon l'heure de la journée.}
+\end{figure}
+
+L'erreur dépend fortement de l'heure : elle est faible la nuit et maximale aux heures de transition
+(montée du matin, pointe du soir), où une petite avance ou un petit retard du pic produit un écart
+important. Par type de jour, la MAE est de 142~véh/h les jours ouvrés, 160 le week-end et 185 les jours
+fériés : ces derniers sont plus difficiles car rares (263 heures dans le test) et hétérogènes (le 4
+juillet ne ressemble pas à Noël). De même, certains jours non fériés, comme le lendemain de Thanksgiving
+ou la veille de Noël, ont un trafic atypique que le calendrier ne décrit pas.
+
+% ---------------------------------------------------------------------------
+\chapter{Niveaux et situations de congestion}
+\minitoc
+
+Le jeu de données ne contient aucune étiquette « congestion ». Nous avons donc procédé en deux temps :
+définir des niveaux de congestion de manière non supervisée, puis prédire et détecter ces niveaux de
+manière supervisée. Une troisième approche, fondée sur les résidus du modèle de régression, détecte les
+situations anormales.
+
+\section{Définition des niveaux par K-Means}
+Nous appliquons l'algorithme K-Means de Spark ML au volume horaire de la période d'apprentissage, pour
+un nombre de groupes $k$ allant de 2 à 6. La qualité des regroupements est mesurée par le score de
+silhouette (\code{ClusteringEvaluator}) et par l'inertie intra-cluster (méthode du coude).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{cccl}
+\toprule
+$k$ & Silhouette & Inertie (WSSSE) & Centres des clusters (véh/h) \\
+\midrule
+2 & 0,805 & $2{,}88\times10^{10}$ & 1\,427 ; 4\,923 \\
+3 & 0,792 & $1{,}18\times10^{10}$ & 767 ; 3\,031 ; 5\,259 \\
+\textbf{4} & \textbf{0,783} & $6{,}07\times10^{9}$ & 726 ; 2\,790 ; 4\,557 ; 5\,908 \\
+5 & 0,755 & $4{,}23\times10^{9}$ & 613 ; 1\,970 ; 3\,143 ; 4\,646 ; 5\,942 \\
+6 & 0,734 & $3{,}00\times10^{9}$ & 581 ; 1\,758 ; 2\,951 ; 4\,214 ; 5\,069 ; 6\,112 \\
+\bottomrule
+\end{tabular}
+\caption{Évaluation de K-Means selon le nombre de clusters.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{04_choix_k_kmeans.png}
+\caption{Choix du nombre de clusters : score de silhouette et méthode du coude.}
+\end{figure}
+
+Le score de silhouette est maximal pour $k = 2$ (0,805), qui sépare simplement « nuit » et « jour » : ce
+découpage est trop grossier pour la surveillance du trafic. Nous retenons $k = 4$, car (1) la silhouette
+reste élevée (0,783, clusters bien séparés), (2) l'inertie diminue fortement jusqu'à $k = 4$ puis
+beaucoup moins ensuite (coude), et (3) quatre niveaux gradués sont directement exploitables par un
+opérateur. Les seuils entre niveaux sont les milieux entre centres consécutifs ; ils sont appliqués avec
+un \code{Bucketizer} de Spark ML.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Niveau & Intervalle de volume & Centre K-Means & Part des heures (apprentissage) \\
+\midrule
+Fluide & $<$ 1\,758~véh/h & 726 & 29,2~\% \\
+Modéré & 1\,758 -- 3\,673~véh/h & 2\,790 & 23,8~\% \\
+Dense & 3\,673 -- 5\,233~véh/h & 4\,557 & 27,5~\% \\
+Congestionné & $\geq$ 5\,233~véh/h & 5\,908 & 19,5~\% \\
+\bottomrule
+\end{tabular}
+\caption{Niveaux de congestion retenus.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{04_niveaux_kmeans.png}
+\caption{Distribution des volumes et niveaux de congestion obtenus.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{04_niveaux_par_heure.png}
+\caption{Répartition des niveaux par heure (jours ouvrés).}
+\end{figure}
+
+Le niveau « Congestionné » ($\geq$ 5\,233~véh/h) correspond à 19,5~\% des heures d'apprentissage. Il
+apparaît presque exclusivement aux pointes des jours ouvrés (6--8~h et 15--17~h), ce qui valide le
+caractère interprétable de ces niveaux.
+
+\section{Prédiction du niveau de congestion}
+Une fois les niveaux définis, nous entraînons des classifieurs Spark ML qui prédisent le niveau de
+l'heure à venir à partir des mêmes variables que la régression : régression logistique multinomiale,
+arbre de décision et forêt aléatoire (optimisée par validation croisée temporelle sur le F1). Nous
+comparons également une approche indirecte : appliquer les seuils au volume prédit par le modèle de
+régression retenu. Les métriques sont l'exactitude, la précision, le rappel et le F1
+(\code{MulticlassClassificationEvaluator}), globalement et pour la classe critique « Congestionné ».
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{Ycccc}
+\toprule
+Approche & Exactitude & F1 pondéré & Préc. / rappel congestion & F1 congestion \\
+\midrule
+Régression logistique (B) & 0,893 & 0,894 & 0,883 / 0,867 & 0,875 \\
+Arbre de décision (B) & 0,921 & 0,921 & 0,882 / 0,915 & 0,898 \\
+Forêt aléatoire (B) & 0,934 & 0,934 & 0,905 / 0,932 & 0,919 \\
+Forêt aléatoire (A : sans lags) & 0,896 & 0,896 & 0,852 / 0,893 & 0,872 \\
+\textbf{Forêt aléatoire optimisée (CV)} & \textbf{0,936} & \textbf{0,936} & 0,909 / 0,935 & \textbf{0,922} \\
+Régression retenue + seuils & 0,939 & 0,939 & 0,916 / 0,932 & 0,924 \\
+\bottomrule
+\end{tabularx}
+\caption{Résultats de la classification des niveaux sur l'année de test.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{04_comparaison_classifieurs.png}
+\caption{Comparaison des approches de prédiction du niveau de congestion.}
+\end{figure}
+
+La forêt aléatoire optimisée atteint une exactitude de 93,6~\% et un F1 de 0,922 sur la classe
+« Congestionné » (précision 90,9~\%, rappel 93,5~\%). Comme pour la régression, les lags apportent un
+gain net (exactitude de 89,6~\% sans lags). L'approche indirecte obtient des résultats légèrement
+supérieurs (exactitude 93,9~\%) : le modèle de régression, entraîné sur la valeur exacte du volume,
+exploite une information plus fine que le classifieur qui ne voit que des classes. Les deux approches
+sont donc conservées dans le flux temps réel et comparées en continu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{04_matrice_confusion.png}
+\caption{Matrice de confusion de la forêt aléatoire optimisée (année de test).}
+\end{figure}
+
+La matrice de confusion montre que les erreurs ont presque toujours lieu entre niveaux adjacents
+(Dense $\leftrightarrow$ Congestionné, Fluide $\leftrightarrow$ Modéré) : il n'y a pratiquement jamais
+de confusion entre « Fluide » et « Congestionné ». Ces erreurs proviennent surtout des heures dont le
+volume est proche d'un seuil, où la frontière entre deux niveaux est naturellement floue.
+
+\section{Détection des situations de congestion}
+Pour un système d'alerte, la question est binaire : « l'heure à venir sera-t-elle congestionnée ? ». La
+probabilité de la classe « Congestionné » fournie par la forêt aléatoire donne une \textbf{AUC ROC de
+0,9936} et une AUC précision--rappel de 0,9729 (\code{BinaryClassificationEvaluator}). Le seuil de
+décision permet d'arbitrer entre fausses alertes et congestions manquées.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+Seuil P(congestion) & Précision & Rappel & F1 \\
+\midrule
+0,3 & 85,1~\% & 96,7~\% & 0,905 \\
+0,4 & 88,5~\% & 95,1~\% & 0,917 \\
+\textbf{0,5} & \textbf{91,0~\%} & \textbf{93,4~\%} & \textbf{0,922} \\
+0,6 & 92,7~\% & 90,7~\% & 0,917 \\
+\bottomrule
+\end{tabular}
+\caption{Compromis précision / rappel selon le seuil d'alerte.}
+\end{table}
+
+Un gestionnaire de trafic qui veut ne manquer aucune congestion choisira un seuil bas (0,3 : rappel de
+96,7~\%, au prix de 15~\% de fausses alertes) ; le meilleur F1 (0,922) est obtenu avec le seuil 0,5.
+
+\section{Détection des situations anormales par analyse des résidus}
+Un trafic congestionné à 7~h un mardi est normal ; ce qui intéresse aussi l'exploitant, ce sont les
+situations \emph{inhabituelles} (accident, tempête de neige, événement). Nous les détectons par l'écart
+entre le volume observé et le volume prévu par le modèle de régression : une heure est déclarée anomalie
+si $|\text{résidu}| > 3\sigma$, où $\sigma$ est l'écart-type des résidus pour l'heure de la journée
+concernée (l'erreur est naturellement plus grande aux heures de pointe que la nuit).
+
+$\sigma$ est estimé \textbf{hors échantillon} : la même configuration de modèle est réentraînée sur les
+données antérieures au 01/10/2016, puis $\sigma$ est calculé sur les résidus de la période
+octobre 2016 -- septembre 2017. Les résidus sur les données d'apprentissage elles-mêmes seraient trop
+optimistes (une forêt profonde « connaît » ses données d'entraînement) et produiraient trop de fausses
+alertes. Sur l'année de test, 102 heures (1,2~\%) sont signalées comme anormales.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrl}
+\toprule
+Date et heure & Observé & Prédit & Score ($\sigma$) & Météo \\
+\midrule
+2018-05-21 13:00 & 2\,040 & 4\,871 & $-15{,}4$ & Clouds \\
+2018-01-17 15:00 & 3\,271 & 5\,714 & $-11{,}4$ & Clear \\
+2017-12-05 06:00 & 3\,657 & 5\,563 & $-7{,}6$ & Haze \\
+2018-05-21 15:00 & 5\,895 & 4\,267 & $7{,}6$ & Clouds \\
+2018-01-22 15:00 & 2\,132 & 3\,548 & $-6{,}6$ & Snow \\
+2018-03-24 11:00 & 6\,006 & 4\,855 & $6{,}4$ & Clouds \\
+2017-12-05 07:00 & 2\,334 & 4\,311 & $-6{,}4$ & Clear \\
+2018-05-21 14:00 & 4\,224 & 3\,102 & $6{,}4$ & Clouds \\
+2018-03-24 12:00 & 6\,470 & 5\,374 & $6{,}3$ & Clear \\
+2018-07-31 06:00 & 4\,240 & 5\,708 & $-5{,}8$ & Mist \\
+\bottomrule
+\end{tabular}
+\caption{Principales anomalies détectées sur l'année de test.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{03_anomalies.png}
+\caption{Anomalies détectées entre mi-novembre 2017 et début janvier 2018.}
+\end{figure}
+
+Ces anomalies sont interprétables. Les journées qui en comptent le plus sont le samedi 14 avril 2018 (6
+heures) et le lundi 22 janvier 2018 (5 heures). D'après les données météo, ce sont des journées de neige
+(23 et 19 relevés « Snow », dont des chutes « heavy snow » le 22 janvier) ; le 14 avril correspond au
+blizzard de la mi-avril 2018, la plus forte tempête de neige d'avril jamais enregistrée à Minneapolis --
+Saint Paul. Le trafic y est très inférieur à la prévision.
+
+Le lundi 21 mai 2018 présente la signature typique d'un incident : le volume chute brutalement à 13~h
+(2\,040~véh/h, contre environ 4\,600 un lundi à cette heure ; score $-15{,}4\,\sigma$), puis remonte dès
+14~h (4\,224~véh/h) et dépasse même la normale à 15~h (5\,895 contre environ 5\,300) lorsque la
+circulation retenue se libère. Cette reprise produit elle-même des anomalies positives : le modèle,
+alimenté par un lag $t-1$~h très bas, prévoyait que le ralentissement se prolonge. C'est un « effet
+d'écho » propre aux modèles à lags, dont il faut tenir compte en exploitation. Enfin, le samedi 24 mars
+2018 en fin de matinée, le trafic dépasse 6\,000~véh/h contre environ 4\,400 habituellement : il s'agit
+probablement d'un événement ponctuel absent des données. La détection d'anomalies complète donc la
+classification : elle signale ce qui est inhabituel, y compris un trafic anormalement faible qui peut
+traduire un blocage.
+
+% ---------------------------------------------------------------------------
+\chapter{Traitement en continu avec Spark Structured Streaming}
+\minitoc
+
+Cette partie, optionnelle dans le sujet, a été entièrement réalisée. L'objectif est d'analyser les
+observations au fil de leur arrivée, en réutilisant les modèles appris en batch, et d'évaluer la qualité
+des résultats obtenus en continu.
+
+\section{Simulation du flux temps réel}
+Ne disposant pas d'un capteur réel, nous simulons le flux à partir des données brutes des 60 premiers
+jours de l'année de test, du 1\textsuperscript{er} octobre au 29 novembre 2017 (script
+\code{05\_simulateur\_flux.py}, paramètre \code{-{}-jours}), en reproduisant volontairement les
+difficultés d'un flux réel :
+\begin{itemize}
+  \item les observations sont regroupées en lots de 6 heures, écrits chacun dans un fichier JSON toutes
+  les 0,5 seconde (60 jours de trafic rejoués en $\approx$ 2 minutes) ;
+  \item l'écriture est atomique (fichier temporaire puis renommage), exigence de la source « fichiers »
+  pour ne jamais lire un fichier incomplet ;
+  \item les doublons du jeu brut sont conservés : le flux doit les éliminer lui-même ;
+  \item 3~\% des heures sont envoyées en retard pour tester la gestion des données tardives : la moitié
+  avec un léger retard (6 à 24~h, réseau lent), l'autre moitié avec un très fort retard (5 à 10 jours,
+  capteur qui renvoie ses données après une panne) ;
+  \item chaque enregistrement porte un horodatage d'émission \code{ts\_emission} qui permet de mesurer la
+  latence du traitement.
+\end{itemize}
+La source « fichiers » a été préférée à Kafka pour garder un projet exécutable sur une seule machine sans
+infrastructure supplémentaire ; le code de traitement serait identique avec une source Kafka (seule la
+lecture \code{readStream.format("kafka")} changerait).
+
+\section{Chaîne de traitement en continu}
+L'application \code{06\_streaming.py} applique au flux, dans l'ordre :
+\begin{itemize}
+  \item \textbf{Source} : \code{spark.readStream.schema(...).json("streaming/entree")} -- le schéma est
+  imposé (Structured Streaming n'infère pas le schéma d'une source fichiers) ; au plus 10 fichiers par
+  micro-lot (\code{maxFilesPerTrigger}).
+  \item \textbf{Temps d'événement et watermark} : la colonne \code{ts} (heure de l'observation) est le
+  temps d'événement ; \code{withWatermark("ts", "12 hours")} accepte jusqu'à 12~h de retard puis libère
+  l'état associé.
+  \item \textbf{Dédoublonnage} : \code{dropDuplicates(["ts"])} combiné au watermark (état borné).
+  \item \textbf{Nettoyage et enrichissement} : mêmes fonctions qu'en batch ; jointures flux / tables
+  statiques (calendrier des jours fériés, climatologie mensuelle, historique des volumes pour les lags,
+  profil hebdomadaire).
+  \item \textbf{Application des modèles} : les \code{PipelineModel} de régression et de classification
+  sauvegardés sont chargés et appliqués directement au DataFrame de streaming ; un \code{Bucketizer}
+  calcule le niveau réel et le niveau déduit du volume prédit.
+  \item \textbf{Règles d'alerte} : alerte de congestion si le niveau prédit est « Congestionné »,
+  anomalie si $|\text{résidu}| > 3\sigma$.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}Y>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Requête & Traitement & Puits (sink) & Mode de sortie \\
+\midrule
+Q1 predictions & Chaque observation enrichie (prévision, niveaux, alertes, latence) & Fichiers Parquet &
+append \\
+Q2 alertes & Filtre : congestion prévue ou anomalie & Console (local) / Parquet (Databricks) & append \\
+Q3 agregats\_jour & Fenêtre fixe (tumbling) de 1 jour : volume moyen/max, heures congestionnées réelles
+et prévues, anomalies, MAE & Fichiers Parquet & append (avec watermark) \\
+Q4 tendance\_6h & Fenêtre glissante de 6~h, pas de 1~h : volume moyen observé et prédit, niveau maximal
+& Fichiers Parquet & append (avec watermark) \\
+\bottomrule
+\end{tabularx}
+\caption{Requêtes de streaming démarrées.}
+\end{table}
+
+En local, toutes les requêtes utilisent un déclencheur de 5 secondes
+périodique (\code{processingTime="5 seconds"}) et un répertoire de checkpoint propre, qui stocke la
+progression et l'état (magasin d'état, journaux d'écriture anticipée) : en cas de panne, le traitement
+reprend là où il s'était arrêté, sans doublon ni perte. Les agrégations fenêtrées sont écrites en mode
+append : grâce au watermark, une fenêtre n'est émise qu'une fois close, et son résultat est alors
+définitif ; en contrepartie, les fenêtres des derniers jours ne sont écrites qu'à l'arrivée de données
+plus récentes.
+
+\section{Résultats et évaluation du flux}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Indicateur & Valeur \\
+\midrule
+Enregistrements bruts reçus & 1\,748 \\
+Heures distinctes émises & 1\,436 \\
+Doublons éliminés par le flux & 312 \\
+Heures légèrement en retard (12 à 24~h) : acceptées & 12 / 12 \\
+Heures très en retard (5 à 10 jours) : ignorées & 11 / 14 \\
+Observations produites en sortie (Q1) & 1\,425 (99,2~\% des heures émises) \\
+\bottomrule
+\end{tabular}
+\caption{Complétude du traitement en continu (60 jours simulés).}
+\end{table}
+
+Le flux élimine correctement les 312 doublons. Les 12 heures légèrement en retard sont toutes intégrées
+(y compris celles qui ont 24~h de retard) et sont prises en compte dans les fenêtres déjà ouvertes. En
+revanche, 11 des 14 heures très en retard sont ignorées : elles arrivent après le passage du watermark,
+et l'état correspondant (dédoublonnage, fenêtres) a déjà été libéré. C'est le compromis assumé entre
+exhaustivité et maîtrise de la mémoire : 11 heures perdues sur 1\,436 (0,8~\%).
+
+Le seuil de rejet effectif est bien supérieur aux 12~h configurées (les retards de 24~h sont acceptés, et
+3 heures très en retard l'ont aussi été). Deux mécanismes l'expliquent : le watermark n'est recalculé
+qu'à la fin de chaque micro-lot, et depuis Spark 3.4 le filtrage des événements tardifs utilise le
+watermark du micro-lot précédent (pour permettre l'enchaînement de plusieurs opérateurs avec état).
+Comme un micro-lot couvre ici environ 60~h de trafic à cause de l'accélération de la simulation, le rejet
+n'intervient qu'au-delà de plusieurs jours. Spark garantit de ne jamais ignorer une donnée dont le retard
+est inférieur au seuil, mais ne garantit pas d'ignorer celles qui le dépassent.
+
+Les agrégats fenêtrés sont cohérents avec les observations : les 59 fenêtres journalières émises
+comptent toutes exactement le même nombre d'heures que la requête Q1 pour le même jour. Le dernier jour
+n'est pas encore émis : en mode append, une fenêtre n'est écrite que lorsque le watermark dépasse sa fin,
+ce qui suppose l'arrivée de données plus récentes.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Métrique (flux) & Valeur \\
+\midrule
+RMSE du volume prédit & 235,4~véh/h \\
+MAE du volume prédit & 148,2~véh/h \\
+R\textsuperscript{2} & 0,9866 \\
+Exactitude des niveaux -- classifieur & 94,5~\% \\
+Exactitude des niveaux -- régression + seuils & 94,0~\% \\
+Précision / rappel de l'alerte congestion (classifieur) & 93,3~\% / 95,7~\% \\
+Heures congestionnées réelles / alertes émises & 304 / 312 \\
+Anomalies signalées & 20 \\
+\bottomrule
+\end{tabular}
+\caption{Qualité des prédictions réalisées en continu.}
+\end{table}
+
+La qualité obtenue en continu est du même ordre que celle mesurée en batch sur l'année complète (RMSE
+233,9). Pour le vérifier rigoureusement, nous avons comparé, heure par heure, les prévisions du flux à
+celles du traitement par lots : \textbf{1\,357 heures sur 1\,425 (95,2~\%) ont une prévision
+identique}. Les 68 heures restantes (écart maximal 78~véh/h) proviennent d'une différence assumée dans
+le dédoublonnage, vérifiée dans les données : pour toutes, la condition météo retenue diffère. En batch,
+nous conservons la condition la plus sévère de chaque heure, alors qu'en streaming
+\code{dropDuplicates} conserve le premier enregistrement reçu. Les lags, eux, sont identiques (même table
+d'historique) : le cœur de la prévision est fidèlement reproduit en continu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{07_flux_predictions_alertes.png}
+\caption{Flux simulé : volumes observés et prévus, alertes et anomalies (semaine de Thanksgiving 2017).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{07_agregats_journaliers.png}
+\caption{Agrégats journaliers calculés en continu par fenêtres fixes de 1 jour.}
+\end{figure}
+
+\section{Performances}
+La simulation est volontairement très accélérée : 60 jours de trafic sont rejoués en 2 minutes, soit
+environ 43\,000 fois plus vite que la réalité. À ce rythme, les quatre requêtes se partagent les 4 cœurs
+de la machine et chaque micro-lot de la requête Q1 dure en moyenne 9,7~s (lecture, dédoublonnage,
+jointures et inférence de deux modèles) ; les fichiers s'accumulent donc en file d'attente entre deux
+micro-lots, d'autant que chaque requête relit le flux de son côté. La latence mesurée, entre l'écriture
+d'un fichier par le simulateur et le déclenchement du micro-lot qui le traite, est de 70~s en médiane et
+121~s au 95\textsuperscript{e} centile ; il faut y ajouter la durée du micro-lot pour obtenir le délai
+jusqu'à l'écriture du résultat. Au rythme réel d'un capteur (une observation par heure), chaque
+observation serait traitée dès le déclenchement suivant, soit un délai de l'ordre d'une dizaine de
+secondes, négligeable devant la granularité horaire des données. Pour une montée en charge (plusieurs
+centaines de capteurs), il suffit d'ajouter des exécuteurs Spark : le même code s'exécute sur un cluster,
+comme le montre le chapitre suivant.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{07_performances_micro_lots.png}
+\caption{Nombre de lignes et durée d'exécution de chaque micro-lot (requête Q1).}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\chapter{Déploiement sur Databricks}
+\label{chap:databricks}
+\minitoc
+
+Le projet a été développé et testé en local, avec Spark en mode \code{local[*]} dans Docker. Ce mode
+est adapté au développement, mais il est limité aux ressources d'une seule machine. Pour montrer que la
+solution passe à l'échelle sans réécriture, nous l'avons déployée sur \textbf{Databricks}, plateforme
+Spark managée dans le cloud.
+
+\section{Plateforme et organisation}
+Nous utilisons la \textbf{Databricks Free Edition}, gratuite, avec un \textbf{calcul serverless} :
+aucune machine ni cluster n'est à configurer, la plateforme fournit la session Spark à la demande
+(environnement serverless version 6, Python 3.12, Spark Connect). L'organisation retenue est la suivante
+(figure~\ref{fig:dbx}) :
+\begin{itemize}
+  \item un \textbf{Volume Unity Catalog} \code{workspace.default.\allowbreak projet\_trafic} sert de système de
+  fichiers : il reçoit l'archive du projet (code et données), puis toutes les sorties (modèles, Parquet,
+  checkpoints, figures, métriques) ;
+  \item un \textbf{notebook} unique, \code{Executer\_Projet\_Databricks}, crée le volume, décompresse
+  l'archive, puis exécute les scripts \code{00} à \code{07} \emph{tels quels}, comme le ferait
+  \code{spark-submit} ;
+  \item une section finale du notebook affiche les tableaux de résultats, les alertes produites par le
+  flux et les figures.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=12mm and 13mm]
+  \node[box, minimum width=31mm] (zip) {Archive du projet\\\footnotesize code + données};
+  \node[dark, minimum width=36mm, right=of zip] (vol) {Volume Unity Catalog\\\footnotesize projet\_trafic};
+  \node[box, minimum width=31mm, right=of vol] (nb) {Notebook\\\footnotesize Run all};
+  \node[dark, minimum width=31mm, below=of nb] (srv) {Calcul serverless\\\footnotesize session Spark};
+  \node[box, minimum width=36mm, below=of vol] (scr) {Scripts 00 $\rightarrow$ 07\\\footnotesize inchangés};
+  \node[box, minimum width=31mm, below=of zip] (out) {Sorties\\\footnotesize modèles, figures};
+  \draw[arr] (zip) -- node[above, font=\scriptsize] {dépôt} (vol);
+  \draw[arr] (vol) -- node[above, font=\scriptsize] {lecture} (nb);
+  \draw[arr] (nb) -- node[right, font=\scriptsize] {exécution} (srv);
+  \draw[arr] (srv) -- (scr);
+  \draw[arr] (scr) -- (out);
+  \draw[arr] (out.north east) -- node[above left, font=\scriptsize, inner sep=1pt] {écriture} (vol.south west);
+\end{tikzpicture}
+\caption{Organisation de l'exécution sur Databricks.}
+\label{fig:dbx}
+\end{figure}
+
+\section{Adaptations du code}
+Le code métier (nettoyage, variables, modèles, requêtes de streaming) est \textbf{identique} en local et
+sur Databricks. Seule la configuration s'adapte, automatiquement : le module \code{config.py} détecte la
+plateforme grâce à la variable d'environnement \code{DATABRICKS\_RUNTIME\_VERSION}. Les contraintes du
+calcul serverless \cite{dbxserverless} imposent les ajustements suivants.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}Y}
+\toprule
+Contrainte du serverless & Adaptation \\
+\midrule
+Session Spark fournie par la plateforme (Spark Connect), pas de \code{sparkContext} ni de réglage de la
+mémoire & Récupération de la session active ; \code{spark.stop()} n'est pas appelé \\
+Chemins & Racine du projet lue dans \code{PROJET\_BASE\_DIR} (dossier du Volume \cite{dbxvolumes}) \\
+\code{cache()} non pris en charge & Appel neutralisé : les résultats sont identiques, seul le temps de
+calcul change \\
+\code{CrossValidator} a besoin d'un stockage temporaire & Variable \code{SPARKML\_TEMP\_DFS\_PATH}
+pointant vers le Volume \\
+Taille d'un modèle Spark ML limitée à 100~Mo & Aucune modification : l'entraînement de la forêt
+s'arrête à la limite (forêt légèrement tronquée) \\
+Seul le déclencheur \code{availableNow} est autorisé & Les requêtes sont relancées par passages
+successifs pendant que le simulateur écrit ; chaque passage traite tout ce qui est disponible, puis
+s'arrête \\
+Pas d'affichage console pour un flux & Requête Q2 (alertes) écrite en Parquet \\
+Suivi des micro-lots renvoyé sous forme d'objets & Lecture de leur forme JSON pour calculer les
+statistiques de débit et de durée \\
+Renommage atomique parfois refusé sur un Volume & Repli sur un déplacement simple dans le simulateur \\
+\bottomrule
+\end{tabularx}
+\caption{Adaptations au calcul serverless de Databricks.}
+\end{table}
+
+Grâce aux checkpoints, le fonctionnement par passages \code{availableNow} conserve exactement les mêmes
+garanties que le déclencheur périodique : chaque passage reprend là où le précédent s'était arrêté, avec
+le même état (dédoublonnage, watermark, fenêtres). Sur la simulation de 60 jours, le flux a été traité en
+5 passages.
+
+\section{Résultats et comparaison avec l'exécution locale}
+Toutes les étapes du notebook s'exécutent sans erreur. Les durées observées sont les suivantes :
+exploration 37~s, préparation 15~s, régression 24~min (dont les deux validations croisées),
+congestion 8~min, streaming $\approx$ 8~min (60 jours simulés) et évaluation du flux 19~s.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+Indicateur & Local (Docker) & Databricks \\
+\midrule
+\multicolumn{3}{l}{\textit{Régression : forêt aléatoire optimisée (année de test)}} \\
+RMSE / MAE (véh/h) & 233,9 / 148,4 & 235,5 / 149,8 \\
+R\textsuperscript{2} & 0,9860 & 0,9858 \\
+Heures signalées comme anomalies & 102 (1,2~\%) & 113 (1,3~\%) \\
+\midrule
+\multicolumn{3}{l}{\textit{Classification des niveaux (forêt aléatoire optimisée)}} \\
+Exactitude & 0,936 & 0,936 \\
+F1 « Congestionné » & 0,922 & 0,921 \\
+AUC ROC de l'alerte & 0,9936 & 0,9937 \\
+\midrule
+\multicolumn{3}{l}{\textit{Traitement en continu (60 jours simulés)}} \\
+Reçus / produits / doublons / perdus & 1\,748 / 1\,425 / 312 / 11 & 1\,748 / 1\,425 / 312 / 11 \\
+Retards légers acceptés / forts ignorés & 12/12 -- 11/14 & 12/12 -- 11/14 \\
+RMSE / R\textsuperscript{2} du flux & 235,4 / 0,9866 & 239,3 / 0,9861 \\
+Prévisions identiques au batch & 95,2~\% & 95,2~\% \\
+Fenêtres journalières cohérentes & 59 / 59 & 59 / 59 \\
+Durée moyenne d'un micro-lot (Q1) & 9,7~s & 6,0~s \\
+Latence médiane (émission $\rightarrow$ traitement) & 70~s & 53~s \\
+\bottomrule
+\end{tabularx}
+\caption{Comparaison des résultats en local et sur Databricks.}
+\end{table}
+
+Les résultats sont équivalents. Les très faibles écarts sur la régression ont deux causes : la limite de
+100~Mo par modèle, qui tronque légèrement la forêt de 120 arbres de profondeur 14, et la version de Spark
+utilisée par la plateforme, plus récente que celle de l'exécution locale. Le traitement en continu
+produit exactement les mêmes comptages (doublons éliminés, données tardives acceptées ou ignorées,
+fenêtres émises), ce qui confirme que la logique de streaming ne dépend pas de la plateforme.
+
+\bilan{Bilan du déploiement}{%
+Le même code s'exécute en local et dans le cloud : seule la configuration change. C'est le principe de
+Spark : une application développée sur une machine passe sur un cluster en changeant uniquement
+l'environnement d'exécution. Le déploiement sur Databricks montre que la solution est prête pour des
+volumes de données plus importants (plusieurs capteurs, historique plus long).}
+
+% ---------------------------------------------------------------------------
+\chapter{Limites et perspectives}
+\minitoc
+
+\section{Interprétation globale}
+Les résultats montrent que le trafic de l'I-94 est très prévisible à court terme : avec les mesures
+récentes, le modèle retenu explique 98,6~\% de la variance et prédit le niveau de congestion avec une
+exactitude d'environ 94~\%. Sans mesure récente (jeu A), la prévision reste bonne
+(R\textsuperscript{2} $\approx$ 0,96) grâce à la forte régularité des cycles journaliers et
+hebdomadaires. Les situations les plus difficiles sont les événements rares (tempêtes de neige, jours de
+fêtes non fériés), qui sont justement captées par la détection d'anomalies.
+
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Un seul capteur} : le jeu ne décrit qu'une station dans un seul sens de circulation ; la
+  congestion est approchée par le volume, alors qu'une véritable mesure de congestion utiliserait aussi
+  la vitesse et le taux d'occupation (un volume faible peut correspondre à un bouchon complet).
+  \item \textbf{Niveaux définis sans vérité terrain} : les seuils K-Means sont statistiques ; ils
+  devraient être validés par des experts du trafic ou par des données de vitesse.
+  \item \textbf{Météo supposée connue} : pour prévoir l'heure suivante, nous utilisons la météo observée
+  de cette heure ; en production, il faudrait utiliser des prévisions météo (moins précises).
+  \item \textbf{Données incomplètes} : près de 23~\% des heures manquent (dont 10 mois consécutifs en
+  2014--2015) ; les lags imputés par le profil moyen sont moins informatifs.
+  \item \textbf{Horizon limité} : le modèle à lags prévoit l'heure suivante ; une prévision à plusieurs
+  heures nécessiterait une stratégie récursive ou des modèles dédiés par horizon.
+  \item \textbf{Effet d'écho des lags} : après un incident, le retour à la normale est lui-même signalé
+  comme anomalie ; un filtrage des alertes (par exemple ignorer une anomalie positive qui suit
+  immédiatement une anomalie négative) réduirait ces fausses alertes.
+  \item \textbf{Flux simulé} : la source fichiers et le rejeu accéléré ne reproduisent pas toutes les
+  contraintes d'une production réelle (pannes de capteurs, débit variable, plusieurs producteurs). Les
+  lags du flux proviennent d'une table d'historique statique, alors qu'en production cette table devrait
+  être alimentée au fil de l'eau.
+  \item \textbf{Contraintes du serverless gratuit} : limite de 100~Mo par modèle et déclencheur
+  \code{availableNow} uniquement ; un cluster dédié permettrait un flux continu et des modèles plus
+  volumineux.
+  \item \textbf{Dérive des données} : les modèles sont figés ; une évolution des habitudes (travaux,
+  télétravail, nouvelles infrastructures) dégraderait progressivement les performances.
+\end{itemize}
+
+\section{Perspectives d'amélioration}
+\begin{itemize}
+  \item \textbf{Apache Kafka} comme source et puits du flux, pour un déploiement réel multi-capteurs ;
+  alimentation d'un tableau de bord temps réel à partir des puits.
+  \item \textbf{État courant dans le flux} : calculer les lags directement à partir du flux (par exemple
+  avec \code{applyInPandasWithState} ou une base clé-valeur mise à jour par \code{foreachBatch}) au lieu
+  d'une table statique.
+  \item \textbf{Variables supplémentaires} : vitesse et occupation, événements (matchs, concerts),
+  vacances scolaires, prévisions météo, données de capteurs voisins.
+  \item \textbf{Modèles} : prévision multi-horizon, modèles de séries temporelles ou réseaux récurrents
+  (LSTM), et quantification de l'incertitude (régression quantile).
+  \item \textbf{MLOps sur Databricks} : suivi des modèles avec MLflow, tables Delta pour les puits du
+  flux, job planifié pour le réentraînement périodique et surveillance de la dérive à partir des résidus
+  calculés en continu.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}\adjustmtc
+\markboth{CONCLUSION GÉNÉRALE}{}
+
+Ce projet a permis de concevoir, avec PySpark, une chaîne complète d'analyse du trafic routier, de
+l'exploration des données brutes jusqu'à la surveillance en temps réel. L'analyse exploratoire a mis en
+évidence la forte régularité du trafic et plusieurs défauts de qualité (doublons, valeurs aberrantes,
+trous) traités par une préparation justifiée. Les Pipelines Spark ML ont permis de comparer
+rigoureusement quatre algorithmes de régression : la forêt aléatoire optimisée par validation croisée
+temporelle prévoit le volume de l'heure suivante avec un R\textsuperscript{2} de 0,986. Les niveaux de
+congestion, définis de façon non supervisée par K-Means, sont prédits avec une exactitude de 93,6~\%, et
+une détection d'anomalies fondée sur les résidus signale les situations inhabituelles.
+
+L'application Spark Structured Streaming démontre qu'il est possible d'appliquer ces modèles en continu
+en gérant les difficultés propres aux flux (doublons, données tardives grâce au watermark, agrégations
+fenêtrées, tolérance aux pannes par checkpoints), avec des résultats cohérents avec le traitement par
+lots. Enfin, le déploiement sur Databricks confirme la portabilité de la solution : le même code
+s'exécute dans le cloud avec des résultats équivalents. Cette architecture constitue une base solide pour
+un système réel de surveillance du trafic urbain.
+
+% ---------------------------------------------------------------------------
+\chapter*{Annexe : exécution du projet}
+\addcontentsline{toc}{chapter}{Annexe : exécution du projet}\adjustmtc
+\markboth{ANNEXE : EXÉCUTION DU PROJET}{}
+
+\section*{Exécution locale (Docker)}
+Prérequis : Docker Desktop démarré, avec au moins 6~Go de mémoire alloués à Docker. Toute la chaîne
+s'exécute avec une seule commande depuis le dossier du projet (environ 30 minutes sur 4 cœurs) :
+
+\begin{center}\small
+\begin{tabular}{ll}
+\code{powershell -ExecutionPolicy Bypass -File .\textbackslash run\_all.ps1} & (Windows) \\
+\code{./run\_all.sh} & (Linux, macOS, Git Bash) \\
+\end{tabular}
+\end{center}
+
+La sortie de chaque étape est affichée et enregistrée dans \code{outputs/logs}. Chaque étape peut aussi
+être lancée seule, par exemple \code{docker compose run -{}-rm spark spark-submit src/03\_regression.py}.
+Les scripts doivent être exécutés dans l'ordre 00 $\rightarrow$ 07, chaque étape réutilisant les sorties
+de la précédente. Le fichier \code{README.md} détaille l'organisation du code et l'exécution du streaming
+dans deux terminaux (application d'un côté, simulateur de l'autre).
+
+\section*{Exécution sur Databricks}
+\begin{enumerate}
+  \item Importer le notebook \code{databricks/Executer\_Projet\_Databricks.ipynb} dans l'espace de
+  travail et exécuter sa première cellule, qui crée le volume \code{workspace.default.\allowbreak projet\_trafic}.
+  \item Déposer l'archive \code{databricks/projet\_databricks.zip} dans ce volume
+  (\emph{Catalog} $\rightarrow$ \emph{workspace} $\rightarrow$ \emph{default} $\rightarrow$
+  \emph{projet\_trafic} $\rightarrow$ \emph{Upload to this volume}).
+  \item Exécuter toutes les cellules (\emph{Run all}) : environ 45 minutes. Les résultats s'affichent à
+  la fin du notebook et sont enregistrés dans le dossier \code{outputs} du volume.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{\bibname}\adjustmtc
+\markboth{RÉFÉRENCES}{}
+\bibitem{uci} J. Hogue. \emph{Metro Interstate Traffic Volume}. UCI Machine Learning Repository, 2019.
+\url{https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume}.
+\bibitem{spark} M. Zaharia et al. \emph{Apache Spark: A Unified Engine for Big Data Processing}.
+Communications of the ACM, 59(11), 2016.
+\bibitem{structured} M. Armbrust et al. \emph{Structured Streaming: A Declarative API for Real-Time
+Applications in Apache Spark}. ACM SIGMOD, 2018.
+\bibitem{breiman} L. Breiman. \emph{Random Forests}. Machine Learning, 45(1), 2001.
+\bibitem{sparkdoc} Apache Spark. \emph{MLlib Guide} et \emph{Structured Streaming Programming Guide}
+(version 3.5). \url{https://spark.apache.org/docs/3.5.3/}.
+\bibitem{dbxserverless} Databricks. \emph{Serverless compute limitations}.
+\url{https://docs.databricks.com/aws/en/compute/serverless/limitations}.
+\bibitem{dbxvolumes} Databricks. \emph{What are Unity Catalog volumes?}
+\url{https://docs.databricks.com/aws/en/volumes/}.
+\end{thebibliography}
+
+\end{document}
