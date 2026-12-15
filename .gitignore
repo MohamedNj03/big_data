@@ -1,0 +1,14 @@
+# Résultats produits par l'exécution du pipeline (régénérés par run_all)
+outputs/
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+
+# Environnements et fichiers système
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+~$*
